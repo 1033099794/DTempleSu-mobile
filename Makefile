@@ -4,14 +4,13 @@ TARGET := iphone:clang:latest:14.0
 
 include $(THEOS)/makefiles/common.mk
 
-DAI_VERSION := 1.0.0
+DAI_VERSION := 1.0.4-mobile-safe
 DAI_BUILD_TIME := $(shell TZ=Asia/Shanghai date '+%Y-%m-%d')
 
 TWEAK_NAME = DTempleSu
 
 DTempleSu_FILES = Tweak.m \
 	Sources/DAIConfig.m \
-	Sources/DAIEnvCheck.m \
 	Sources/DAIRuntimeLog.m \
 	Sources/DAISettingsInjector.m \
 	Sources/DAIStatusProbe.m \

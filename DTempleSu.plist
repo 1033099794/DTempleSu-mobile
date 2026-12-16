@@ -1,9 +1,12 @@
 {
-	Filter = {
-		Mode = "Any";
-		Executables = (
-			"Aweme",
-			"AwemeLite",
-		);
-	};
+    Filter = {
+        Mode = "Any";
+        Bundles = (
+            "com.ss.iphone.ugc.aweme.mobile",
+        );
+        Executables = (
+            "Aweme",
+            "AwemeLite",
+        );
+    };
 }
