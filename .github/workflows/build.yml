@@ -1,0 +1,50 @@
+name: Build DTempleSu
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Theos
+        uses: beerpiss/theos-action@v1
+
+      - name: Build package
+        run: |
+          set -euo pipefail
+          make package FINALPACKAGE=1
+
+      - name: Collect build files
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+
+          find packages -maxdepth 1 -type f -name '*.deb' \
+            -exec cp {} artifacts/ \;
+
+          find .theos -type f -name 'DTempleSu.dylib' \
+            -exec cp {} artifacts/ \;
+
+          echo "Build artifacts:"
+          ls -lh artifacts
+
+          test -n "$(find artifacts -type f -name '*.deb' -print -quit)"
+          test -n "$(find artifacts -type f -name '*.dylib' -print -quit)"
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: DTempleSu-1.0.4-Mobile-Safe
+          path: artifacts/*
+          if-no-files-found: error
